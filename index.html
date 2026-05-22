@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Peminatan - Premium Glassmorphism</title>
+    
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dfd8f5;
+            position: relative;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        /* Background Shapes */
+        .shape {
+            position: absolute;
+            filter: blur(90px);
+            z-index: 1;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .shape.shape-1 {
+            width: 450px;
+            height: 450px;
+            background: #8b5cf6;
+            top: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+        .shape.shape-2 {
+            width: 550px;
+            height: 550px;
+            background: #3b82f6;
+            bottom: -150px;
+            right: -100px;
+            border-radius: 50%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(30px) scale(1.1); }
+        }
+
+        /* Main Form Card */
+        .glass-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 28px;
+            padding: 45px 50px;
+            box-shadow: 0 20px 50px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        /* Header dengan Gambar 3D */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header img {
+            width: 90px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+            animation: float-img 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes float-img {
+            0% { transform: translateY(0) rotate(-2deg); }
+            100% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2d3748;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input Wrapper untuk menempatkan Ikon */
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #7c3aed;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        /* Khusus textarea, ikonnya ditaruh di atas, bukan di tengah vertikal */
+        .input-wrapper i.bx-map-alt {
+            top: 20px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 18px 14px 45px; /* Padding kiri 45px untuk ruang ikon */
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 14px;
+            font-size: 14px;
+            color: #1a202c;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+        }
+
+        /* Efek saat input fokus, ikonnya ikut menyala */
+        .input-wrapper input:focus + i,
+        .input-wrapper select:focus + i,
+        .input-wrapper textarea:focus + i {
+            opacity: 1;
+            color: #3b82f6;
+        }
+
+        /* Select dan Date kustom ikon */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0; /* Menyembunyikan kalender bawaan browser agar ikon Boxicons yang terlihat */
+            position: absolute;
+            right: 15px;
+            width: 20px;
+            height: 20px;
+            z-index: 10;
+        }
+        
+        /* Ikon kalender di kanan untuk date */
+        .input-wrapper .icon-right {
+            left: auto;
+            right: 16px;
+            pointer-events: none;
+        }
+        
+        select {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #4a5568;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .radio-item input[type="radio"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #a0aec0;
+            border-radius: 50%;
+            margin: 0;
+            position: relative;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .radio-item input[type="radio"]:checked {
+            border-color: #7c3aed;
+        }
+
+        .radio-item input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #7c3aed;
+            border-radius: 50%;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit i {
+            font-size: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        /* --- CUSTOM ALERT POPUP (MODAL) --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            padding: 35px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            animation: slideUp 0.3s forwards;
+            text-align: center;
+        }
+
+        .modal-content i.bx-check-circle {
+            font-size: 60px;
+            color: #10b981; /* Warna hijau sukses */
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { transform: translateY(0); } }
+
+        .modal-header {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed rgba(139, 92, 246, 0.3);
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #2d3748;
+            text-align: left;
+        }
+
+        .modal-body p {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modal-body p strong {
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-body p strong i {
+            color: #7c3aed;
+        }
+
+        .modal-body p span {
+            font-weight: 600;
+            color: #1a202c;
+            text-align: right;
+            max-width: 60%;
+            word-wrap: break-word;
+        }
+
+        .btn-close {
+            width: 100%;
+            padding: 14px;
+            background: #7c3aed;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            background: #6d28d9;
+            box-shadow: 0 8px 20px rgba(109, 40, 217, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .form-row { flex-direction: column; gap: 0; }
+            .glass-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <div class="glass-card">
+        <div class="header">
+            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Graduation%20Cap.png" alt="Graduation Cap" />
+            <h2>Pendaftaran Peminatan</h2>
+            <p>Silakan lengkapi data diri Anda di bawah ini</p>
+        </div>
+
+        <form id="pendaftaranForm" onsubmit="kirimData(event)">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-user'></i>
+                    <input type="text" id="nama" value="test" placeholder="Masukkan nama lengkap" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="nim">NIM</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-id-card'></i>
+                    <input type="text" id="nim" value="asda" placeholder="Masukkan NIM" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Peminatan pada bidang</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="peminatan" value="Programming">💻 Programming</label>
+                    <label class="radio-item"><input type="radio" name="peminatan" value="Desain" checked>🎨 Desain</label>
+                    <label class="radio-item"><input type="radio" name="peminatan" value="Jaringan">🌐 Jaringan</label>
+                    <label class="radio-item"><input type="radio" name="peminatan" value="Data">📊 Data</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="alamat">Alamat</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-map-alt'></i>
+                    <textarea id="alamat" rows="3" required>sdasd</textarea>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="angkatan">Pilih Angkatan</label>
+                    <div class="input-wrapper">
+                        <i class='bx bx-calendar-event'></i>
+                        <select id="angkatan">
+                            <option value="2024" selected>2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+                        <i class='bx bx-chevron-down icon-right'></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Pendaftaran</label>
+                    <div class="input-wrapper">
+                        <i class='bx bx-calendar'></i>
+                        <input type="date" id="tanggal" value="2026-05-22" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Kirim Data <i class='bx bx-send'></i>
+            </button>
+        </form>
+    </div>
+
+    <div id="customAlert" class="modal-overlay">
+        <div class="modal-content">
+            <i class='bx bx-check-circle'></i>
+            <div class="modal-header">
+                Berhasil Disimpan!
+            </div>
+            <div class="modal-body">
+                <p><strong><i class='bx bx-user'></i> Nama</strong> <span id="resNama"></span></p>
+                <p><strong><i class='bx bx-id-card'></i> NIM</strong> <span id="resNim"></span></p>
+                <p><strong><i class='bx bx-briefcase'></i> Peminatan</strong> <span id="resPeminatan"></span></p>
+                <p><strong><i class='bx bx-map'></i> Alamat</strong> <span id="resAlamat"></span></p>
+                <p><strong><i class='bx bx-calendar-event'></i> Angkatan</strong> <span id="resAngkatan"></span></p>
+                <p><strong><i class='bx bx-calendar'></i> Tanggal</strong> <span id="resTanggal"></span></p>
+            </div>
+            <button onclick="tutupModal()" class="btn-close">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        function kirimData(event) {
+            event.preventDefault(); 
+
+            var name = document.getElementById("nama").value;
+            var nim = document.getElementById("nim").value;
+            var peminatan = document.querySelector("input[name=peminatan]:checked").value;
+            var alamat = document.getElementById("alamat").value;
+            var angkatan = document.getElementById("angkatan").value;
+            var tanggal = document.getElementById("tanggal").value;
+
+            document.getElementById("resNama").innerText = name;
+            document.getElementById("resNim").innerText = nim;
+            document.getElementById("resPeminatan").innerText = peminatan;
+            document.getElementById("resAlamat").innerText = alamat;
+            document.getElementById("resAngkatan").innerText = angkatan;
+            document.getElementById("resTanggal").innerText = tanggal;
+
+            document.getElementById("customAlert").style.display = "flex";
+        }
+
+        function tutupModal() {
+            document.getElementById("customAlert").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
